@@ -1,0 +1,299 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+
+  --color-velvet: #180a10;
+  --color-velvet-deep: #12070c;
+  --color-velvet-soft: #261019;
+  --color-silk: #fff5f7;
+  --color-blush: #f4c2ce;
+  --color-rose-accent: #e11d48;
+  --color-rose-hover: #be123c;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-velvet);
+    color: var(--color-silk);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  button,
+  input {
+    touch-action: manipulation;
+  }
+}
+
+.safe-area-shell {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Full-bleed intimate candlelit rose atmosphere */
+.romantic-backdrop {
+  background-color: #180a10;
+  background-image:
+    radial-gradient(
+      circle at 50% 35%,
+      rgba(225, 29, 72, 0.16) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 18% 82%,
+      rgba(157, 23, 77, 0.16) 0%,
+      transparent 52%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgba(244, 63, 94, 0.12) 0%,
+      transparent 48%
+    );
+}
+
+@keyframes fadeInPage {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentleShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes floatHeartUp {
+  0% {
+    transform: translate3d(0, 108vh, 0) scale(0.75) rotate(-8deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--heart-opacity, 0.3);
+  }
+  50% {
+    transform: translate3d(var(--heart-sway, 18px), 48vh, 0) scale(1)
+      rotate(7deg);
+    opacity: var(--heart-opacity, 0.3);
+  }
+  88% {
+    opacity: var(--heart-opacity, 0.25);
+  }
+  100% {
+    transform: translate3d(calc(var(--heart-sway, 18px) * -0.6), -14vh, 0)
+      scale(0.9) rotate(-6deg);
+    opacity: 0;
+  }
+}
+
+@keyframes heartBeatSoft {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  16% {
+    transform: scale(1.1);
+  }
+  32% {
+    transform: scale(1);
+  }
+  48% {
+    transform: scale(1.06);
+  }
+  64% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ambientBreath {
+  0%,
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.12) translate3d(10px, -12px, 0);
+    opacity: 0.78;
+  }
+}
+
+@keyframes microHeartRise {
+  0% {
+    transform: translate3d(0, 10px, 0) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(var(--micro-x, 8px), -34px, 0) scale(1.05);
+    opacity: 0;
+  }
+}
+
+.animate-page-enter {
+  animation: fadeInPage 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-gentle-shake {
+  animation: gentleShake 300ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-heart-float {
+  animation: floatHeartUp var(--heart-duration, 14s) linear infinite;
+  animation-delay: var(--heart-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-heartbeat {
+  animation: heartBeatSoft 2.2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  transform-origin: center;
+}
+
+.animate-ambient-breath {
+  animation: ambientBreath 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-micro-heart {
+  animation: microHeartRise 3.2s ease-out infinite;
+  animation-delay: var(--micro-delay, 0s);
+  will-change: transform, opacity;
+}
+
+@keyframes introReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes giftHoverVanish {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.9);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  55% {
+    opacity: 0.92;
+    transform: translateY(-6px) scale(1.03);
+  }
+  85% {
+    opacity: 0.35;
+    transform: translateY(-16px) scale(0.94);
+  }
+  100% {
+    opacity: 0.15;
+    transform: translateY(-20px) scale(0.9);
+  }
+}
+
+@keyframes ribbonSweep {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes introFadeOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+.animate-intro-reveal {
+  opacity: 0;
+  animation: introReveal 750ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-gift-vanish {
+  animation: giftHoverVanish 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-ribbon-sweep {
+  transform-origin: left center;
+  animation: ribbonSweep 4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  will-change: transform;
+}
+
+.animate-intro-exit {
+  animation: introFadeOut 500ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes drawHandCircle {
+  0% {
+    stroke-dashoffset: 320;
+    opacity: 0.2;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.95;
+  }
+}
+
+.animate-hand-circle {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: drawHandCircle 800ms cubic-bezier(0.22, 1, 0.36, 1) 250ms forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-enter,
+  .animate-gentle-shake,
+  .animate-heart-float,
+  .animate-heartbeat,
+  .animate-ambient-breath,
+  .animate-micro-heart,
+  .animate-intro-reveal,
+  .animate-gift-vanish,
+  .animate-ribbon-sweep,
+  .animate-intro-exit,
+  .animate-hand-circle {
+    animation: none;
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}

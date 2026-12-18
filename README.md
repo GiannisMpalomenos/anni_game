@@ -1,11 +1,28 @@
-<div align="center">
+# Το Ημερολόγιο της Επετείου μας
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Ένα ρομαντικό παιχνίδι γρίφων πλήρους οθόνης, βελτιστοποιημένο για κινητό και έτοιμο για δημοσίευση στο **GitHub Pages**.
 
-  <h1>Built with AI Studio</h2>
+## Ανέβασμα στο GitHub & Launch με GitHub Pages
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+1. Δημιούργησε ένα νέο repository στο GitHub (π.χ. `anniversary-riddles`).
+2. Ανέβασε τον κώδικα στο branch `main`:
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git branch -M main
+   git remote add origin https://github.com/<TO-USERNAME>/<TO-REPO>.git
+   git push -u origin main
+   ```
+3. Στο GitHub repository, πήγαινε **Settings → Pages → Build and deployment → Source** και επίλεξε **GitHub Actions**.
+4. Με το push, το workflow `.github/workflows/deploy.yml` θα τρέξει αυτόματα και μόλις ολοκληρωθεί θα εμφανιστεί το live link του GitHub Pages!
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Επεξεργασία γρίφων
 
-</div>
+Όλοι οι γρίφοι και τα κείμενα βρίσκονται στο `src/data/riddles.ts` (`SITE_CONFIG` και `RIDDLES`).
+
+Για τοπική δοκιμή:
+```bash
+npm install
+npm run dev
+```
